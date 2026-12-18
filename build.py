@@ -59,7 +59,7 @@ def country_of(site):
 
 
 def rows():
-    snap = json.loads((HERE / "sources_snapshot.json").read_text())
+    snap = json.loads((HERE / "sources_snapshot.json").read_text(encoding="utf-8"))
     out = []
 
     for name, wd, dc, cons in snap["google_sites_2025"]:
@@ -310,7 +310,10 @@ def main():
         w.writeheader()
         for r in data:
             w.writerow({k: r.get(k, "") for k in FIELDS})
-    (HERE / "data-center-water.json").write_text(json.dumps({"version": VERSION, "retrieved": RETRIEVED_OPS, "rows": data}, indent=1, ensure_ascii=False))
+    payload = {"version": VERSION, "retrieved": RETRIEVED_OPS, "rows": data}
+    (HERE / "data-center-water.json").write_text(
+        json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8"
+    )
     print(f"{len(data)} rows")
 
 
